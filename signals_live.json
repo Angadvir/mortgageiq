@@ -25,12 +25,11 @@
     "sofr": {
       "label": "SOFR",
       "unit": "%",
-      "value": 3.94,
-      "prev": 3.92,
-      "obs_date": "2026-11-24",
-      "zscore": 0.82,
+      "value": 3.95,
+      "prev": 3.94,
+      "obs_date": "2026-11-25",
+      "zscore": 1.16,
       "hist": [
-        3.89,
         3.88,
         3.89,
         3.9,
@@ -41,18 +40,18 @@
         3.91,
         3.92,
         3.92,
-        3.94
+        3.94,
+        3.95
       ]
     },
     "tenYrTsy": {
       "label": "10Y Treasury",
       "unit": "%",
-      "value": 4.91,
-      "prev": 4.92,
-      "obs_date": "2026-11-24",
-      "zscore": -0.75,
+      "value": 4.85,
+      "prev": 4.91,
+      "obs_date": "2026-11-25",
+      "zscore": -1.17,
       "hist": [
-        4.86,
         4.88,
         4.98,
         5.1,
@@ -63,18 +62,18 @@
         5.04,
         4.92,
         4.92,
-        4.91
+        4.91,
+        4.85
       ]
     },
     "twoYrTsy": {
       "label": "2Y Treasury",
       "unit": "%",
-      "value": 4.63,
+      "value": 4.61,
       "prev": 4.63,
-      "obs_date": "2026-11-24",
-      "zscore": -0.32,
+      "obs_date": "2026-11-25",
+      "zscore": -0.5,
       "hist": [
-        4.51,
         4.56,
         4.73,
         4.86,
@@ -85,7 +84,8 @@
         4.76,
         4.63,
         4.63,
-        4.63
+        4.63,
+        4.61
       ]
     },
     "pmms30": {
@@ -396,13 +396,11 @@
     "igSpread": {
       "label": "IG Corp OAS",
       "unit": "bps",
-      "value": 98.0,
-      "prev": 97.0,
-      "obs_date": "2026-11-24",
-      "zscore": 2.15,
+      "value": 99.0,
+      "prev": 99.0,
+      "obs_date": "2026-11-26",
+      "zscore": 2.07,
       "hist": [
-        91.0,
-        90.0,
         90.0,
         89.0,
         89.0,
@@ -412,19 +410,19 @@
         94.0,
         98.0,
         97.0,
-        98.0
+        98.0,
+        99.0,
+        99.0
       ]
     },
     "hySpread": {
       "label": "HY Corp OAS",
       "unit": "bps",
-      "value": 372.0,
-      "prev": 363.0,
-      "obs_date": "2026-11-24",
-      "zscore": 1.96,
+      "value": 377.0,
+      "prev": 377.0,
+      "obs_date": "2026-11-26",
+      "zscore": 1.94,
       "hist": [
-        334.0,
-        330.0,
         330.0,
         320.0,
         323.0,
@@ -434,7 +432,9 @@
         352.0,
         376.0,
         363.0,
-        372.0
+        372.0,
+        377.0,
+        377.0
       ]
     },
     "mbsSpread": {
@@ -613,7 +613,7 @@
     }
   ],
   "meta": {
-    "exported_at": "2026-11-27T07:54:21.361895Z",
+    "exported_at": "2026-11-30T06:40:32.198542Z",
     "signal_count": 21,
     "hpi_states": 25,
     "db_path": "/Users/angadvirpaintal/Downloads/Mortgage_Bond_Analyzer_App/signals.db"
