@@ -2039,16 +2039,16 @@ let state = {
 
 // ── SEED DATA ──────────────────────────────────────────────────────
 // @@SIGNALS_START@@
-// Live data — 2026-11-30T06:40:32.198542Z
-const SIGNALS_AS_OF = "2026-11-26"; // last observation date backing hist[] trailing windows
+// Live data — 2026-12-01T09:08:05.287029Z
+const SIGNALS_AS_OF = "2026-11-27"; // last observation date backing hist[] trailing windows
 const SEED_SIGNALS = {
   fedFunds: { label:"Fed Funds Rate", value:3.88, prev:3.75, unit:"%", zscore:-0.69, hist:[3.88, 3.72, 3.64, 3.64, 3.64, 3.64, 3.63, 3.63, 3.63, 3.63, 3.75, 3.88] },
-  sofr: { label:"SOFR", value:3.95, prev:3.94, unit:"%", zscore:1.16, hist:[3.88, 3.89, 3.9, 3.9, 3.93, 3.92, 3.9, 3.91, 3.92, 3.92, 3.94, 3.95] },
-  tenYrTsy: { label:"10Y Treasury", value:4.85, prev:4.91, unit:"%", zscore:-1.17, hist:[4.88, 4.98, 5.1, 5.15, 5.12, 5.1, 5.07, 5.04, 4.92, 4.92, 4.91, 4.85] },
-  twoYrTsy: { label:"2Y Treasury", value:4.61, prev:4.63, unit:"%", zscore:-0.5, hist:[4.56, 4.73, 4.86, 4.88, 4.83, 4.8, 4.8, 4.76, 4.63, 4.63, 4.63, 4.61] },
+  sofr: { label:"SOFR", value:3.98, prev:3.95, unit:"%", zscore:2.12, hist:[3.89, 3.9, 3.9, 3.93, 3.92, 3.9, 3.91, 3.92, 3.92, 3.94, 3.95, 3.98] },
+  tenYrTsy: { label:"10Y Treasury", value:4.94, prev:4.85, unit:"%", zscore:-0.62, hist:[4.98, 5.1, 5.15, 5.12, 5.1, 5.07, 5.04, 4.92, 4.92, 4.91, 4.85, 4.94] },
+  twoYrTsy: { label:"2Y Treasury", value:4.69, prev:4.61, unit:"%", zscore:-0.01, hist:[4.73, 4.86, 4.88, 4.83, 4.8, 4.8, 4.76, 4.63, 4.63, 4.63, 4.61, 4.69] },
   pmms30: { label:"PMMS 30Y Rate", value:7.21, prev:7.28, unit:"%", zscore:1.81, hist:[6.76, 6.95, 7.03, 7.28, 7.4, 7.4, 7.32, 7.24, 7.18, 7.11, 7.28, 7.21] },
   pmms15: { label:"PMMS 15Y Rate", value:6.54, prev:6.66, unit:"%", zscore:1.77, hist:[6.09, 6.26, 6.42, 6.6, 6.73, 6.71, 6.68, 6.6, 6.57, 6.45, 6.66, 6.54] },
-  mba30: { label:"MBA 30Y Rate", value:7.141, prev:7.171, unit:"%", zscore:-1.05, hist:[7.087, 7.045, 7.164, 7.254, 7.255, 7.263, 7.286, 7.258, 7.287, 7.205, 7.171, 7.141] },
+  mba30: { label:"MBA 30Y Rate", value:7.121, prev:7.141, unit:"%", zscore:-1.17, hist:[7.045, 7.164, 7.254, 7.255, 7.263, 7.286, 7.258, 7.287, 7.205, 7.171, 7.141, 7.121] },
   cpi: { label:"CPI YoY", value:4.0806, prev:4.0233, unit:"%", zscore:1.43, hist:[2.9883, 3.0023, 2.8287, 2.6646, 3.3202, 3.947, 4.27, 3.7265, 3.5398, 3.713, 4.0233, 4.0806] },
   corePce: { label:"Core PCE", value:3.2611, prev:3.1424, unit:"%", zscore:1.91, hist:[2.7212, 2.872, 2.938, 2.9592, 3.1052, 3.0839, 3.1617, 3.0412, 2.9953, 3.0471, 3.1424, 3.2611] },
   ppi: { label:"PPI", value:12.7902, prev:12.3711, unit:"%", zscore:1.73, hist:[3.4371, 3.1213, 2.4277, 3.8679, 6.8017, 9.4159, 12.2171, 9.714, 8.5681, 9.6952, 12.3711, 12.7902] },
@@ -2060,8 +2060,8 @@ const SEED_SIGNALS = {
   existingHomeSales: { label:"Existing Home Sales", value:3750.0, prev:3970.0, unit:"M", zscore:-2.9, hist:[4090.0, 4270.0, 4020.0, 4130.0, 4010.0, 4040.0, 4190.0, 4130.0, 4060.0, 3930.0, 3970.0, 3750.0] },
   mortgageDelinquency: { label:"Mortgage Delinquency Rate", value:1.86, prev:1.88, unit:"%", zscore:1.51, hist:[1.73, 1.74, 1.77, 1.77, 1.78, 1.78, 1.79, 1.88, 1.86] },
   refiBoomster: { label:"Refi App Index (proxy)", value:7.21, prev:7.28, unit:"", zscore:1.37, hist:[6.76, 6.95, 7.03, 7.28, 7.4, 7.4, 7.32, 7.24, 7.18, 7.11, 7.28, 7.21] },
-  igSpread: { label:"IG Corp OAS", value:99.0, prev:99.0, unit:"bps", zscore:2.07, hist:[90.0, 89.0, 89.0, 90.0, 92.0, 93.0, 94.0, 98.0, 97.0, 98.0, 99.0, 99.0] },
-  hySpread: { label:"HY Corp OAS", value:377.0, prev:377.0, unit:"bps", zscore:1.94, hist:[330.0, 320.0, 323.0, 334.0, 343.0, 347.0, 352.0, 376.0, 363.0, 372.0, 377.0, 377.0] },
+  igSpread: { label:"IG Corp OAS", value:97.0, prev:99.0, unit:"bps", zscore:1.67, hist:[89.0, 89.0, 90.0, 92.0, 93.0, 94.0, 98.0, 97.0, 98.0, 99.0, 99.0, 97.0] },
+  hySpread: { label:"HY Corp OAS", value:368.0, prev:377.0, unit:"bps", zscore:1.6, hist:[320.0, 323.0, 334.0, 343.0, 347.0, 352.0, 376.0, 363.0, 372.0, 377.0, 377.0, 368.0] },
   mbsSpread: { label:"MBS OAS (est.)", value:246.0, prev:253.0, unit:"bps", zscore:1.37, hist:[201.0, 220.0, 228.0, 253.0, 265.0, 265.0, 257.0, 249.0, 243.0, 236.0, 253.0, 246.0] },
 };
 // @@SIGNALS_END@@
