@@ -3848,3 +3848,77 @@
 2026-12-06 01:35:56  INFO          ID: 4 rows
 2026-12-06 01:35:56  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
 2026-12-06 01:35:56  INFO      Run complete — 21 OK, 0 failed
+2026-12-06 01:52:53  INFO      Database initialised → signals.db
+2026-12-06 01:52:53  INFO      ============================================================
+2026-12-06 01:52:53  INFO      MortgageIQ Pipeline — fetch run starting (2026-12-06 01:52)
+2026-12-06 01:52:53  INFO      ============================================================
+2026-12-06 01:52:53  INFO        Fetching fedFunds (FEDFUNDS)…
+2026-12-06 01:52:53  INFO          → 25 observations saved
+2026-12-06 01:52:54  INFO        Fetching sofr (SOFR)…
+2026-12-06 01:52:54  INFO          → 114 observations saved
+2026-12-06 01:52:55  INFO        Fetching tenYrTsy (DGS10)…
+2026-12-06 01:52:55  INFO          → 114 observations saved
+2026-12-06 01:52:55  INFO        Fetching twoYrTsy (DGS2)…
+2026-12-06 01:52:56  INFO          → 114 observations saved
+2026-12-06 01:52:56  INFO        Fetching pmms30 (MORTGAGE30US)…
+2026-12-06 01:52:56  INFO          → 106 observations saved
+2026-12-06 01:52:57  INFO        Fetching pmms15 (MORTGAGE15US)…
+2026-12-06 01:52:57  INFO          → 106 observations saved
+2026-12-06 01:52:58  INFO        Fetching mba30 (OBMMIC30YF)…
+2026-12-06 01:52:58  INFO          → 113 observations saved
+2026-12-06 01:52:58  INFO        Fetching cpi (CPIAUCSL)…
+2026-12-06 01:52:59  INFO          → 11 observations saved
+2026-12-06 01:52:59  INFO        Fetching corePce (PCEPILFE)…
+2026-12-06 01:53:00  INFO          → 12 observations saved
+2026-12-06 01:53:00  INFO        Fetching ppi (PPIACO)…
+2026-12-06 01:53:00  INFO          → 12 observations saved
+2026-12-06 01:53:01  INFO        Fetching unemployment (UNRATE)…
+2026-12-06 01:53:01  INFO          → 24 observations saved
+2026-12-06 01:53:02  INFO        Fetching nfp (PAYEMS)…
+2026-12-06 01:53:02  INFO          → 24 observations saved
+2026-12-06 01:53:02  INFO        Fetching jolts (JTSJOL)…
+2026-12-06 01:53:03  INFO          → 24 observations saved
+2026-12-06 01:53:03  INFO        Fetching hpiNational (CSUSHPISA)…
+2026-12-06 01:53:03  INFO          → 11 observations saved
+2026-12-06 01:53:04  INFO        Fetching housingStarts (HOUST)…
+2026-12-06 01:53:04  INFO          → 24 observations saved
+2026-12-06 01:53:05  INFO        Fetching existingHomeSales (EXHOSLUSM495S)…
+2026-12-06 01:53:05  INFO          → 13 observations saved
+2026-12-06 01:53:06  INFO        Fetching mortgageDelinquency (DRSFRMACBS)…
+2026-12-06 01:53:06  INFO          → 8 observations saved
+2026-12-06 01:53:06  INFO        Fetching refiBoomster (MORTGAGE30US)…
+2026-12-06 01:53:07  INFO          → 106 observations saved
+2026-12-06 01:53:07  INFO        Fetching igSpread (BAMLC0A0CM)…
+2026-12-06 01:53:07  INFO          → 120 observations saved
+2026-12-06 01:53:08  INFO        Fetching hySpread (BAMLH0A0HYM2)…
+2026-12-06 01:53:08  INFO          → 120 observations saved
+2026-12-06 01:53:09  INFO        Fetching mbsSpread (MORTGAGE30US)…
+2026-12-06 01:53:09  INFO          → 106 observations saved
+2026-12-06 01:53:09  INFO        Fetching HPI by state…
+2026-12-06 01:53:10  INFO          CA: 4 rows
+2026-12-06 01:53:11  INFO          TX: 4 rows
+2026-12-06 01:53:12  INFO          FL: 4 rows
+2026-12-06 01:53:12  INFO          NY: 4 rows
+2026-12-06 01:53:13  INFO          WA: 4 rows
+2026-12-06 01:53:14  INFO          CO: 4 rows
+2026-12-06 01:53:15  INFO          AZ: 4 rows
+2026-12-06 01:53:16  INFO          NV: 4 rows
+2026-12-06 01:53:17  INFO          OR: 4 rows
+2026-12-06 01:53:17  INFO          GA: 4 rows
+2026-12-06 01:53:18  INFO          NC: 4 rows
+2026-12-06 01:53:19  INFO          SC: 4 rows
+2026-12-06 01:53:20  INFO          TN: 4 rows
+2026-12-06 01:53:21  INFO          OH: 4 rows
+2026-12-06 01:53:21  INFO          MI: 4 rows
+2026-12-06 01:53:22  INFO          IL: 4 rows
+2026-12-06 01:53:23  INFO          PA: 4 rows
+2026-12-06 01:53:24  INFO          NJ: 4 rows
+2026-12-06 01:53:24  INFO          MA: 4 rows
+2026-12-06 01:53:25  INFO          VA: 4 rows
+2026-12-06 01:53:26  INFO          MD: 4 rows
+2026-12-06 01:53:27  INFO          MN: 4 rows
+2026-12-06 01:53:28  INFO          WI: 4 rows
+2026-12-06 01:53:28  INFO          UT: 4 rows
+2026-12-06 01:53:29  INFO          ID: 4 rows
+2026-12-06 01:53:30  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
+2026-12-06 01:53:30  INFO      Run complete — 21 OK, 0 failed

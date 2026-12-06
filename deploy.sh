@@ -1,15 +1,25 @@
 #!/bin/bash
-cd ~/Downloads/Mortgage_Bond_Analyzer_App
-python3 pipeline.py --run-once
-python3 fetch_stocks.py
-python3 inject_signals.py --signals signals_live.json --html Mortgage_IQ_Portfolio_App.html --inplace
+set -euo pipefail
 
-# Optional live intraday layer — only runs if market_data_service.py is
-# already up (cd market_data_service && python3 market_data_service.py).
-# Non-fatal: daily deploy still completes if it's not running.
-python3 fetch_intraday.py || echo "  (intraday market data service unreachable — skipping, not fatal)"
+REPO="$HOME/Code/Mortgage_Bond_Analyzer_App"
+PYTHON=/usr/bin/python3
 
-git add .
-git commit -m "daily update $(date '+%Y-%m-%d')"
-git push
-echo "Done — app deployed at $(date '+%H:%M:%S')"
+cd "$REPO"
+echo "=== Deploy started $(date '+%Y-%m-%d %H:%M:%S') ==="
+
+$PYTHON pipeline.py --run-once
+$PYTHON fetch_stocks.py
+$PYTHON inject_signals.py --signals signals_live.json --html Mortgage_IQ_Portfolio_App.html --inplace
+
+# Optional live intraday layer. Non-fatal if the service isn't running.
+$PYTHON fetch_intraday.py || echo "  (intraday market data service unreachable, skipping, not fatal)"
+
+git add -A
+if git diff --cached --quiet; then
+  echo "No changes to deploy"
+else
+  git commit -m "daily update $(date '+%Y-%m-%d')"
+  git pull --rebase --autostash
+  git push
+fi
+echo "Done, app deployed at $(date '+%H:%M:%S')"
