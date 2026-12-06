@@ -3922,3 +3922,77 @@
 2026-12-06 01:53:29  INFO          ID: 4 rows
 2026-12-06 01:53:30  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
 2026-12-06 01:53:30  INFO      Run complete — 21 OK, 0 failed
+2026-12-06 02:00:01  INFO      Database initialised → signals.db
+2026-12-06 02:00:01  INFO      ============================================================
+2026-12-06 02:00:01  INFO      MortgageIQ Pipeline — fetch run starting (2026-12-06 02:00)
+2026-12-06 02:00:01  INFO      ============================================================
+2026-12-06 02:00:01  INFO        Fetching fedFunds (FEDFUNDS)…
+2026-12-06 02:00:01  ERROR         ✗ fedFunds: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:02  INFO        Fetching sofr (SOFR)…
+2026-12-06 02:00:02  ERROR         ✗ sofr: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:02  INFO        Fetching tenYrTsy (DGS10)…
+2026-12-06 02:00:02  ERROR         ✗ tenYrTsy: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:03  INFO        Fetching twoYrTsy (DGS2)…
+2026-12-06 02:00:03  ERROR         ✗ twoYrTsy: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:04  INFO        Fetching pmms30 (MORTGAGE30US)…
+2026-12-06 02:00:04  ERROR         ✗ pmms30: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:04  INFO        Fetching pmms15 (MORTGAGE15US)…
+2026-12-06 02:00:04  ERROR         ✗ pmms15: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:05  INFO        Fetching mba30 (OBMMIC30YF)…
+2026-12-06 02:00:05  ERROR         ✗ mba30: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:05  INFO        Fetching cpi (CPIAUCSL)…
+2026-12-06 02:00:05  ERROR         ✗ cpi: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:06  INFO        Fetching corePce (PCEPILFE)…
+2026-12-06 02:00:06  ERROR         ✗ corePce: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:06  INFO        Fetching ppi (PPIACO)…
+2026-12-06 02:00:06  ERROR         ✗ ppi: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:07  INFO        Fetching unemployment (UNRATE)…
+2026-12-06 02:00:07  ERROR         ✗ unemployment: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:08  INFO        Fetching nfp (PAYEMS)…
+2026-12-06 02:00:08  ERROR         ✗ nfp: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:08  INFO        Fetching jolts (JTSJOL)…
+2026-12-06 02:00:08  ERROR         ✗ jolts: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:09  INFO        Fetching hpiNational (CSUSHPISA)…
+2026-12-06 02:00:09  ERROR         ✗ hpiNational: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:09  INFO        Fetching housingStarts (HOUST)…
+2026-12-06 02:00:09  ERROR         ✗ housingStarts: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:10  INFO        Fetching existingHomeSales (EXHOSLUSM495S)…
+2026-12-06 02:00:10  ERROR         ✗ existingHomeSales: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:10  INFO        Fetching mortgageDelinquency (DRSFRMACBS)…
+2026-12-06 02:00:10  ERROR         ✗ mortgageDelinquency: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:11  INFO        Fetching refiBoomster (MORTGAGE30US)…
+2026-12-06 02:00:11  ERROR         ✗ refiBoomster: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:11  INFO        Fetching igSpread (BAMLC0A0CM)…
+2026-12-06 02:00:11  ERROR         ✗ igSpread: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:12  INFO        Fetching hySpread (BAMLH0A0HYM2)…
+2026-12-06 02:00:12  ERROR         ✗ hySpread: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  INFO        Fetching mbsSpread (MORTGAGE30US)…
+2026-12-06 02:00:13  ERROR         ✗ mbsSpread: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  INFO        Fetching HPI by state…
+2026-12-06 02:00:13  WARNING       ✗ HPI CA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI TX: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI FL: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI NY: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI WA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI CO: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI AZ: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI NV: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI OR: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI GA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI NC: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI SC: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI TN: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI OH: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI MI: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI IL: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI PA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI NJ: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI MA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI VA: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI MD: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI MN: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI WI: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI UT: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  WARNING       ✗ HPI ID: FRED_API_KEY not set. Get one free at fred.stlouisfed.org → My Account → API Keys
+2026-12-06 02:00:13  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
+2026-12-06 02:00:13  INFO      Run complete — 0 OK, 21 failed
