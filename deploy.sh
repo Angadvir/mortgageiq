@@ -5,6 +5,7 @@ REPO="$HOME/Code/Mortgage_Bond_Analyzer_App"
 PYTHON=/usr/bin/python3
 
 cd "$REPO"
+caffeinate -i -w $$ &
 echo "=== Deploy started $(date '+%Y-%m-%d %H:%M:%S') ==="
 
 [ -f "$HOME/.mortgageiq.env" ] && source "$HOME/.mortgageiq.env"
