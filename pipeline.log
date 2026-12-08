@@ -4144,3 +4144,77 @@
 2026-12-07 01:01:27  INFO          ID: 4 rows
 2026-12-07 01:01:27  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
 2026-12-07 01:01:27  INFO      Run complete — 20 OK, 1 failed
+2026-12-08 01:00:59  INFO      Database initialised → signals.db
+2026-12-08 01:00:59  INFO      ============================================================
+2026-12-08 01:00:59  INFO      MortgageIQ Pipeline — fetch run starting (2026-12-08 01:00)
+2026-12-08 01:00:59  INFO      ============================================================
+2026-12-08 01:00:59  INFO        Fetching fedFunds (FEDFUNDS)…
+2026-12-08 01:01:00  ERROR         ✗ fedFunds: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=FEDFUNDS&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:00  INFO        Fetching sofr (SOFR)…
+2026-12-08 01:01:00  ERROR         ✗ sofr: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=SOFR&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:01  INFO        Fetching tenYrTsy (DGS10)…
+2026-12-08 01:01:01  ERROR         ✗ tenYrTsy: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=DGS10&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:01  INFO        Fetching twoYrTsy (DGS2)…
+2026-12-08 01:01:01  ERROR         ✗ twoYrTsy: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=DGS2&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:02  INFO        Fetching pmms30 (MORTGAGE30US)…
+2026-12-08 01:01:02  ERROR         ✗ pmms30: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=MORTGAGE30US&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:03  INFO        Fetching pmms15 (MORTGAGE15US)…
+2026-12-08 01:01:03  ERROR         ✗ pmms15: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=MORTGAGE15US&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:03  INFO        Fetching mba30 (OBMMIC30YF)…
+2026-12-08 01:01:03  ERROR         ✗ mba30: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=OBMMIC30YF&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:04  INFO        Fetching cpi (CPIAUCSL)…
+2026-12-08 01:01:04  ERROR         ✗ cpi: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=CPIAUCSL&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:05  INFO        Fetching corePce (PCEPILFE)…
+2026-12-08 01:01:05  ERROR         ✗ corePce: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=PCEPILFE&api_key=4876db465a18771018c031f8a39db725&file_type=json&sort_order=desc&limit=120&observation_start=2024-11-24 (Caused by NameResolutionError("HTTPSConnection(host='api.stlouisfed.org', port=443): Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)"))
+2026-12-08 01:01:05  INFO        Fetching ppi (PPIACO)…
+2026-12-08 01:01:06  INFO          → 12 observations saved
+2026-12-08 01:01:07  INFO        Fetching unemployment (UNRATE)…
+2026-12-08 01:01:10  INFO          → 24 observations saved
+2026-12-08 01:01:11  INFO        Fetching nfp (PAYEMS)…
+2026-12-08 01:01:11  INFO          → 24 observations saved
+2026-12-08 01:01:11  INFO        Fetching jolts (JTSJOL)…
+2026-12-08 01:01:13  INFO          → 24 observations saved
+2026-12-08 01:01:14  INFO        Fetching hpiNational (CSUSHPISA)…
+2026-12-08 01:01:14  INFO          → 11 observations saved
+2026-12-08 01:01:15  INFO        Fetching housingStarts (HOUST)…
+2026-12-08 01:01:15  INFO          → 24 observations saved
+2026-12-08 01:01:16  INFO        Fetching existingHomeSales (EXHOSLUSM495S)…
+2026-12-08 01:01:16  INFO          → 13 observations saved
+2026-12-08 01:01:17  INFO        Fetching mortgageDelinquency (DRSFRMACBS)…
+2026-12-08 01:01:19  INFO          → 8 observations saved
+2026-12-08 01:01:19  INFO        Fetching refiBoomster (MORTGAGE30US)…
+2026-12-08 01:01:21  INFO          → 106 observations saved
+2026-12-08 01:01:22  INFO        Fetching igSpread (BAMLC0A0CM)…
+2026-12-08 01:01:22  INFO          → 120 observations saved
+2026-12-08 01:01:23  INFO        Fetching hySpread (BAMLH0A0HYM2)…
+2026-12-08 01:01:23  INFO          → 120 observations saved
+2026-12-08 01:01:24  INFO        Fetching mbsSpread (MORTGAGE30US)…
+2026-12-08 01:01:24  INFO          → 106 observations saved
+2026-12-08 01:01:25  INFO        Fetching HPI by state…
+2026-12-08 01:01:26  INFO          CA: 4 rows
+2026-12-08 01:01:27  INFO          TX: 4 rows
+2026-12-08 01:01:29  INFO          FL: 4 rows
+2026-12-08 01:01:30  INFO          NY: 4 rows
+2026-12-08 01:01:32  INFO          WA: 4 rows
+2026-12-08 01:01:33  INFO          CO: 4 rows
+2026-12-08 01:01:34  INFO          AZ: 4 rows
+2026-12-08 01:01:35  INFO          NV: 4 rows
+2026-12-08 01:01:37  INFO          OR: 4 rows
+2026-12-08 01:01:37  INFO          GA: 4 rows
+2026-12-08 01:01:38  INFO          NC: 4 rows
+2026-12-08 01:01:40  INFO          SC: 4 rows
+2026-12-08 01:01:41  INFO          TN: 4 rows
+2026-12-08 01:01:42  INFO          OH: 4 rows
+2026-12-08 01:01:43  INFO          MI: 4 rows
+2026-12-08 01:01:44  INFO          IL: 4 rows
+2026-12-08 01:01:45  INFO          PA: 4 rows
+2026-12-08 01:17:22  INFO          NJ: 4 rows
+2026-12-08 01:17:23  INFO          MA: 4 rows
+2026-12-08 01:17:24  INFO          VA: 4 rows
+2026-12-08 01:17:25  INFO          MD: 4 rows
+2026-12-08 01:34:27  INFO          MN: 4 rows
+2026-12-08 01:34:28  INFO          WI: 4 rows
+2026-12-08 01:34:29  INFO          UT: 4 rows
+2026-12-08 02:07:34  WARNING       ✗ HPI ID: ('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))
+2026-12-08 02:07:34  INFO      JSON exported → signals_live.json  (21 signals, 25 states)
+2026-12-08 02:07:34  INFO      Run complete — 12 OK, 9 failed

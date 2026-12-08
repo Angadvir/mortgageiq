@@ -2039,8 +2039,8 @@ let state = {
 
 // ── SEED DATA ──────────────────────────────────────────────────────
 // @@SIGNALS_START@@
-// Live data — 2026-12-07T09:01:27.584779Z
-const SIGNALS_AS_OF = "2026-12-03"; // last observation date backing hist[] trailing windows
+// Live data — 2026-12-08T10:07:34.398676Z
+const SIGNALS_AS_OF = "2026-12-04"; // last observation date backing hist[] trailing windows
 const SEED_SIGNALS = {
   fedFunds: { label:"Fed Funds Rate", value:3.88, prev:3.88, unit:"%", zscore:-0.67, hist:[3.72, 3.64, 3.64, 3.64, 3.64, 3.63, 3.63, 3.63, 3.63, 3.75, 3.88, 3.88] },
   sofr: { label:"SOFR", value:3.93, prev:3.99, unit:"%", zscore:-0.16, hist:[3.92, 3.9, 3.91, 3.92, 3.92, 3.94, 3.95, 3.98, 4.03, 4.02, 3.99, 3.93] },
@@ -2060,8 +2060,8 @@ const SEED_SIGNALS = {
   existingHomeSales: { label:"Existing Home Sales", value:3750.0, prev:3970.0, unit:"M", zscore:-2.9, hist:[4090.0, 4270.0, 4020.0, 4130.0, 4010.0, 4040.0, 4190.0, 4130.0, 4060.0, 3930.0, 3970.0, 3750.0] },
   mortgageDelinquency: { label:"Mortgage Delinquency Rate", value:1.81, prev:1.85, unit:"%", zscore:0.39, hist:[1.73, 1.74, 1.78, 1.77, 1.78, 1.79, 1.8, 1.88, 1.85, 1.81] },
   refiBoomster: { label:"Refi App Index (proxy)", value:7.21, prev:7.21, unit:"", zscore:1.29, hist:[6.95, 7.03, 7.28, 7.4, 7.4, 7.32, 7.24, 7.18, 7.11, 7.28, 7.21, 7.21] },
-  igSpread: { label:"IG Corp OAS", value:93.0, prev:94.0, unit:"bps", zscore:0.86, hist:[93.0, 94.0, 98.0, 97.0, 98.0, 99.0, 99.0, 97.0, 96.0, 95.0, 94.0, 93.0] },
-  hySpread: { label:"HY Corp OAS", value:348.0, prev:348.0, unit:"bps", zscore:0.84, hist:[347.0, 352.0, 376.0, 363.0, 372.0, 377.0, 377.0, 368.0, 360.0, 351.0, 348.0, 348.0] },
+  igSpread: { label:"IG Corp OAS", value:94.0, prev:93.0, unit:"bps", zscore:0.99, hist:[94.0, 98.0, 97.0, 98.0, 99.0, 99.0, 97.0, 96.0, 95.0, 94.0, 93.0, 94.0] },
+  hySpread: { label:"HY Corp OAS", value:355.0, prev:348.0, unit:"bps", zscore:1.05, hist:[352.0, 376.0, 363.0, 372.0, 377.0, 377.0, 368.0, 360.0, 351.0, 348.0, 348.0, 355.0] },
   mbsSpread: { label:"MBS OAS (est.)", value:246.0, prev:246.0, unit:"bps", zscore:1.29, hist:[220.0, 228.0, 253.0, 265.0, 265.0, 257.0, 249.0, 243.0, 236.0, 253.0, 246.0, 246.0] },
 };
 // @@SIGNALS_END@@

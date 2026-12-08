@@ -397,12 +397,11 @@
     "igSpread": {
       "label": "IG Corp OAS",
       "unit": "bps",
-      "value": 93.0,
-      "prev": 94.0,
-      "obs_date": "2026-12-03",
-      "zscore": 0.86,
+      "value": 94.0,
+      "prev": 93.0,
+      "obs_date": "2026-12-04",
+      "zscore": 0.99,
       "hist": [
-        93.0,
         94.0,
         98.0,
         97.0,
@@ -413,18 +412,18 @@
         96.0,
         95.0,
         94.0,
-        93.0
+        93.0,
+        94.0
       ]
     },
     "hySpread": {
       "label": "HY Corp OAS",
       "unit": "bps",
-      "value": 348.0,
+      "value": 355.0,
       "prev": 348.0,
-      "obs_date": "2026-12-03",
-      "zscore": 0.84,
+      "obs_date": "2026-12-04",
+      "zscore": 1.05,
       "hist": [
-        347.0,
         352.0,
         376.0,
         363.0,
@@ -435,7 +434,8 @@
         360.0,
         351.0,
         348.0,
-        348.0
+        348.0,
+        355.0
       ]
     },
     "mbsSpread": {
@@ -614,7 +614,7 @@
     }
   ],
   "meta": {
-    "exported_at": "2026-12-07T09:01:27.584779Z",
+    "exported_at": "2026-12-08T10:07:34.398676Z",
     "signal_count": 21,
     "hpi_states": 25,
     "db_path": "/Users/angadvirpaintal/Code/Mortgage_Bond_Analyzer_App/signals.db"
