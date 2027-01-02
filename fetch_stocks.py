@@ -39,8 +39,7 @@ DEFAULT_TICKERS = [
     # Semiconductors / supply chain
     "NVDA", "MU", "AMD", "TSM", "AMAT", "LRCX", "KLAC", "ASML", "INTC", "QCOM", "AVGO", "MSFT", "GOOGL", "AMZN", "ANET", "META", "PLTR", "CRWV", "ADBE",
     # Memory / storage
-    "WD", "STX", "INTC", "STX",
-    # Rare earth / materials
+    "WD", "STX", # Rare earth / materials
     "MP", "ALB", "LAC",
     # EV
     "TSLA", "F", "GM", "RIVN",
@@ -50,6 +49,10 @@ DEFAULT_TICKERS = [
     "SPCX", "NASA", "RKLB", "ASTS", "VSAT", "KTOS", "JEDI", "ARKX", "UFO",
     # 13F watchlist additions
     "SMH", "ORCL", "SNDK", "IREN", "CORZ", "APLD", "RIOT", "CLSK", "BE", "SEI", "TE", "KEEL", "CLS", "TTMI", "AEIS", "FN", "GLW", "MKSI", "FROG", "APP", "CVNA", "MTSI", "COHR", "RBLX", "SITM", "TSEM", "KVYO", "VIAV",
+    "GOOG", "SPY", "AAPL", "IVV", "WDC", "SE", "MA", "SHOP", "V", "NU",
+    "SNOW", "MRVL", "VOO", "NSC", "DHR", "COST", "JPM", "C", "LLY", "IBIT",
+    "MELI", "CRDO", "BAC", "ALAB", "GEV", "CRM", "ETN", "MS", "HUT", "DRAM",
+    "CPNG", "RTX", "RDDT", "LITE", "SIMO", "ADI", "EQIX", "PG", "SKHY", "HD",
 ]
 
 def check_deps():
