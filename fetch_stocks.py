@@ -47,7 +47,9 @@ DEFAULT_TICKERS = [
     # Mortgage originators
     "RKT", "PFSI", "UWMC", "BAM",
     # Space:
-    "SPCX", "NASA", "RKLB", "ASTS", "VSAT", "KTOS", "JEDI", "ARKX", "UFO"
+    "SPCX", "NASA", "RKLB", "ASTS", "VSAT", "KTOS", "JEDI", "ARKX", "UFO",
+    # 13F watchlist additions
+    "SMH", "ORCL", "SNDK", "IREN", "CORZ", "APLD", "RIOT", "CLSK", "BE", "SEI", "TE", "KEEL", "CLS", "TTMI", "AEIS", "FN", "GLW", "MKSI", "FROG", "APP", "CVNA", "MTSI", "COHR", "RBLX", "SITM", "TSEM", "KVYO", "VIAV",
 ]
 
 def check_deps():
