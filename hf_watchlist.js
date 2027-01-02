@@ -128,12 +128,18 @@
     if (p.change_shares == null || !p.shares) return 0;
     return p.change_shares * (p.value / p.shares);
   }
-  function counts(f) {
+  function counts(list) {
     var c = { up: 0, down: 0, neu: 0 };
-    f.positions.forEach(function (p) {
+    list.forEach(function (p) {
       if (p.status === "up") c.up++; else if (p.status === "down") c.down++; else if (p.status === "new") c.neu++;
     });
     return c;
+  }
+  function hasPct(p) { return p.pct_portfolio != null && isFinite(p.pct_portfolio); }
+  function pctTxt(p, d) { return hasPct(p) ? p.pct_portfolio.toFixed(d) + "%" : "\u2013"; }
+  function stockValue(f) {          // share book only; older files without stock_value fall back to the total
+    if (f.stock_value != null) return +f.stock_value;
+    return f.positions.reduce(function (a, p) { return a + (p.put_call ? 0 : p.value); }, 0) || +f.total_value || 0;
   }
   function filerLabel(f) {
     var n = f.funds.length ? f.funds[0].fund : f.filer;
@@ -150,6 +156,8 @@
     injectCSS();
     var D = data || {}, META = D._meta || {}, FILERS = D.filers || [];
     var S = { view: "funds", q: "", strategy: "All", sort: "return", opts: false, minFilers: 2, open: {}, copyN: 40 };
+    function visPos(f) { return f.positions.filter(function (p) { return S.opts || !p.put_call; }); }
+    function visExits(f) { return (f.exits || []).filter(function (p) { return S.opts || !p.put_call; }); }
     var untracked = META.untracked || [];
     var untrackedSet = {}; untracked.forEach(function (u) { untrackedSet[u.ticker] = 1; });
 
@@ -164,11 +172,12 @@
     var periods = FILERS.map(function (f) { return f.period; }).sort();
 
     /* ----- consensus ----- */
-    function consensus() {
+    function consensus(withOpts) {
+      var opts = withOpts == null ? S.opts : withOpts;
       var map = {};
       FILERS.forEach(function (f) {
         f.positions.forEach(function (p) {
-          if (p.put_call && !S.opts) return;
+          if (p.put_call && !opts) return;
           var m = map[p.symbol];
           if (!m) m = map[p.symbol] = { symbol: p.symbol, p0: p, holders: [], value: 0, up: 0, down: 0, neu: 0 };
           m.holders.push({ f: f, p: p }); m.value += p.value;
@@ -184,14 +193,14 @@
 
     /* ----- views ----- */
     function cards() {
-      var total = FILERS.reduce(function (a, f) { return a + (+f.total_value || 0); }, 0);
-      var top = consensus().sort(function (a, b) { return b.holders.length - a.holders.length || b.value - a.value; })[0];
+      var total = FILERS.reduce(function (a, f) { return a + stockValue(f); }, 0);
+      var top = consensus(false).sort(function (a, b) { return b.holders.length - a.holders.length || b.value - a.value; })[0];
       var last = periods.length ? periods[periods.length - 1] : null, age = daysAgo(last);
       var mixed = periods.length && periods[0] !== last;
       return '<div class="hfw-cards">' +
         card("Funds tracked", FUNDS.length, FILERS.length + " SEC filers") +
         card("Holdings as of", last ? date(last) : "\u2013", mixed ? "periods differ across filers" : (age != null ? age + " days ago" : "")) +
-        card("Combined 13F value", money(total), "long positions + options notional") +
+        card("Combined stock value", money(total), "13F share positions, options excluded") +
         card("Most widely held", top ? esc(top.p0.ticker || top.p0.name) : "\u2013", top ? top.holders.length + " of " + FILERS.length + " filers (long only)" : "") +
         card("Not in your app", untracked.length, "tickers in top positions") + "</div>";
     }
@@ -226,9 +235,9 @@
           return '<option value="' + n + '"' + (S.minFilers === n ? " selected" : "") + ">Held by " + n + "+ filers</option>";
         }).join("") + "</select>";
       }
-      if (S.view === "consensus" || S.view === "moves") {
-        h += '<label title="Puts and calls are shown as separate rows; a put is a bearish or hedging position"><input type="checkbox" data-opts' +
-             (S.opts ? " checked" : "") + "> Include options</label>";
+      if (S.view === "funds" || S.view === "consensus" || S.view === "moves") {
+        h += '<label title="Puts and calls are separate rows showing the notional value of the underlying shares. Many large funds use index options as hedges, so they are hidden by default."><input type="checkbox" data-opts' +
+             (S.opts ? " checked" : "") + "> Show options</label>";
       }
       if (S.view === "gaps") {
         h += '<select data-copyn aria-label="How many">' + [20, 40, 100].map(function (n) {
@@ -243,25 +252,29 @@
       var rows = FUNDS.filter(function (x) {
         if (S.strategy !== "All" && x.strategy !== S.strategy) return false;
         if (!q) return true;
-        var hay = (x.fund + " " + x.strategy + " " + x.f.filer + " " + x.f.positions.map(function (p) {
+        var hay = (x.fund + " " + x.strategy + " " + x.f.filer + " " + visPos(x.f).map(function (p) {
           return (p.ticker || "") + " " + p.name;
         }).join(" ")).toLowerCase();
         return hay.indexOf(q) >= 0;
       });
       rows.sort(function (a, b) {
-        if (S.sort === "value") return b.f.total_value - a.f.total_value;
+        if (S.sort === "value") return stockValue(b.f) - stockValue(a.f);
         if (S.sort === "name") return a.fund.localeCompare(b.fund);
         return (b.ret == null ? -1e9 : b.ret) - (a.ret == null ? -1e9 : a.ret);
       });
       if (!rows.length) return '<div class="hfw-list"><div class="hfw-empty">No funds match.</div></div>';
       var maxRet = Math.max.apply(null, rows.map(function (x) { return Math.abs(x.ret || 0); }).concat([1]));
-      return '<div class="hfw-list"><div class="hfw-row hd hfw-hd-f"><div>Fund</div><div>2026 return</div><div>13F value</div>' +
-        "<div>Largest positions (% of portfolio)</div><div>vs prior quarter (top positions)</div><div></div></div>" +
+      return '<div class="hfw-list"><div class="hfw-row hd hfw-hd-f"><div>Fund</div><div>2026 return</div><div>Stock value</div>' +
+        "<div>Largest positions (% of stock book)</div><div>vs prior quarter (top positions)</div><div></div></div>" +
         rows.map(function (x) {
-          var f = x.f, open = !!S.open["f:" + x.fund], c = counts(f);
-          var chips = f.positions.slice(0, 3).map(function (p) {
-            return '<span class="chip">' + symHtml(p) + "<span>" + p.pct_portfolio.toFixed(1) + "%</span></span>";
+          var f = x.f, open = !!S.open["f:" + x.fund], vp = visPos(f), c = counts(vp);
+          var chips = vp.slice(0, 3).map(function (p) {
+            return '<span class="chip">' + symHtml(p) + (hasPct(p) ? "<span>" + pctTxt(p, 1) + "</span>" :
+              '<span title="Notional value of the underlying shares">' + money(p.value) + "</span>") + "</span>";
           }).join("");
+          var nStock = f.num_stock_positions != null ? f.num_stock_positions : f.num_positions;
+          var sub = nStock + (f.num_stock_positions != null ? " stocks" : " positions") +
+            (S.opts && f.num_option_positions ? " \u00B7 " + f.num_option_positions + " option rows" : "");
           var ret = x.ret == null ? '<span class="muted">\u2013</span>' :
             '<div class="hfw-ret' + (x.ret < 0 ? " neg" : "") + '">' + spct(x.ret) + '</div><div class="hfw-bar"><i style="width:' +
             Math.max(3, Math.abs(x.ret) / maxRet * 100).toFixed(0) + "%" + (x.ret < 0 ? ";background:var(--down)" : "") + '"></i></div>';
@@ -270,7 +283,7 @@
             '<div class="hfw-name"><b>' + esc(x.fund) + "</b>" + (x.strategy ? '<span class="tag">' + esc(x.strategy) + "</span>" : "") +
             '<div class="muted sm">' + esc(f.filer) + "</div></div>" +
             "<div>" + ret + "</div>" +
-            "<div><b>" + money(f.total_value) + '</b><div class="muted sm">' + f.num_positions + " positions</div></div>" +
+            "<div><b>" + money(stockValue(f)) + '</b><div class="muted sm">' + sub + "</div></div>" +
             '<div class="chips">' + chips + "</div>" +
             '<div class="act">' + actHtml(c, !!f.prior_period) + "</div>" +
             '<div class="hfw-chev">\u25B8</div></div>' + (open ? fundDetail(x) : "") + "</div>";
@@ -278,29 +291,32 @@
     }
 
     function fundDetail(x) {
-      var f = x.f, maxPct = Math.max.apply(null, f.positions.map(function (p) { return p.pct_portfolio; }).concat([1]));
-      var top5 = f.positions.slice(0, 5).reduce(function (a, p) { return a + p.pct_portfolio; }, 0);
+      var f = x.f, vp = visPos(f);
+      var maxPct = Math.max.apply(null, vp.map(function (p) { return hasPct(p) ? p.pct_portfolio : 0; }).concat([1]));
+      var top5 = vp.filter(function (p) { return !p.put_call; }).slice(0, 5).reduce(function (a, p) { return a + p.pct_portfolio; }, 0);
       var link = "https://www.sec.gov/Archives/edgar/data/" + f.cik + "/" + String(f.accession || "").replace(/-/g, "") + "/";
       var shared = f.funds.length > 1 ? " \u00B7 Manager-level filing shared by " + esc(f.funds.map(function (y) { return y.fund; }).join(", ")) : "";
       var h = '<div class="hfw-detail"><div class="hfw-dmeta">Period ending <b>' + date(f.period) + "</b> \u00B7 filed " + date(f.filed) +
-        (f.prior_period ? " \u00B7 compared with " + date(f.prior_period) : "") + " \u00B7 top 5 = " + top5.toFixed(1) + "% of 13F value" + shared +
+        (f.prior_period ? " \u00B7 compared with " + date(f.prior_period) : "") + " \u00B7 top 5 stocks = " + top5.toFixed(1) + "% of the stock book" + shared +
         ' \u00B7 <a href="' + esc(link) + '" target="_blank" rel="noopener">SEC filing \u2197</a></div>' +
         '<div class="hfw-tw"><table><thead><tr><th>#</th><th>Symbol</th><th>Issuer</th><th class="r">Shares</th><th class="r">Value</th>' +
-        '<th>% of portfolio</th><th class="r">Change in shares</th><th class="r">% change</th><th>In app</th></tr></thead><tbody>' +
-        f.positions.map(function (p) {
+        '<th>% of stock book</th><th class="r">Change in shares</th><th class="r">% change</th><th>In app</th></tr></thead><tbody>' +
+        vp.map(function (p, idx) {
           var chg = p.status === "new" ? '<span class="badge new">NEW</span>' :
             p.status === "up" ? '<span class="up">\u25B2 ' + snum(p.change_shares) + "</span>" :
             p.status === "down" ? '<span class="down">\u25BC ' + snum(p.change_shares) + "</span>" :
             p.status === "unchanged" ? '<span class="muted">\u2014</span>' : '<span class="muted">n/a</span>';
           var cp = p.status === "new" ? "" : (p.status === "unchanged" ? "0.0%" : spct(p.change_pct));
-          return "<tr><td>" + p.rank + "</td><td>" + symHtml(p) + '</td><td class="iss">' + esc(p.name) + '</td><td class="r">' + num(p.shares) +
-            '</td><td class="r">' + money(p.value) + '</td><td><div class="hfw-bar p"><i style="width:' + (p.pct_portfolio / maxPct * 100).toFixed(0) +
-            '%"></i></div>' + p.pct_portfolio.toFixed(2) + '%</td><td class="r">' + chg + '</td><td class="r ' + (p.change_pct > 0 ? "up" : p.change_pct < 0 ? "down" : "") + '">' +
+          return "<tr><td>" + (idx + 1) + "</td><td>" + symHtml(p) + '</td><td class="iss">' + esc(p.name) + '</td><td class="r">' + num(p.shares) +
+            '</td><td class="r"' + (p.put_call ? ' title="Notional value of the underlying shares"' : "") + ">" + money(p.value) + "</td><td>" +
+            (hasPct(p) ? '<div class="hfw-bar p"><i style="width:' + (p.pct_portfolio / maxPct * 100).toFixed(0) + '%"></i></div>' + pctTxt(p, 2) :
+              '<span class="muted" title="Options have no weight: their value is the underlying notional">\u2013</span>') + '</td><td class="r">' + chg + '</td><td class="r ' + (p.change_pct > 0 ? "up" : p.change_pct < 0 ? "down" : "") + '">' +
             cp + "</td><td>" + inApp(p) + "</td></tr>";
         }).join("") + "</tbody></table></div>";
-      if (f.exits && f.exits.length) {
+      var vx = visExits(f);
+      if (vx.length) {
         h += "<h4>Exited since " + date(f.prior_period) + " (largest prior positions)</h4><div class=\"chips\">" +
-          f.exits.map(function (p) {
+          vx.map(function (p) {
             return '<span class="chip">' + symHtml(p) + "<span>was " + money(p.value) + "</span></span>";
           }).join("") + "</div>";
       }
@@ -319,11 +335,12 @@
         "<div>Activity</div><div>In your app</div><div></div></div>" +
         rows.slice(0, 150).map(function (m) {
           var open = !!S.open["c:" + m.symbol];
-          var avg = m.holders.reduce(function (a, h) { return a + h.p.pct_portfolio; }, 0) / m.holders.length;
+          var wh = m.holders.filter(function (h) { return hasPct(h.p); });
+          var avg = wh.length ? wh.reduce(function (a, h) { return a + h.p.pct_portfolio; }, 0) / wh.length : null;
           var it = '<div class="hfw-item' + (open ? " open" : "") + '"><div class="hfw-row hfw-consrow" role="button" tabindex="0" aria-expanded="' + open +
             '" data-toggle="c:' + esc(m.symbol) + '"><div class="hfw-name">' + symHtml(m.p0) + '<div class="muted sm">' + esc(m.p0.name) + "</div></div>" +
             '<div><b>' + m.holders.length + '</b> <span class="muted sm">of ' + n + ' filers</span><div class="hfw-bar b"><i style="width:' +
-            (m.holders.length / n * 100).toFixed(0) + '%"></i></div></div><div>' + money(m.value) + "</div><div>" + avg.toFixed(1) + "%</div>" +
+            (m.holders.length / n * 100).toFixed(0) + '%"></i></div></div><div>' + money(m.value) + "</div><div>" + (avg == null ? "\u2013" : avg.toFixed(1) + "%") + "</div>" +
             '<div class="act"><span class="up">\u25B2 ' + m.up + '</span><span class="down">\u25BC ' + m.down + '</span><span class="new">\u2605 ' + m.neu + " new</span></div>" +
             "<div>" + inApp(m.p0) + '</div><div class="hfw-chev">\u25B8</div></div>';
           if (open) {
@@ -332,7 +349,7 @@
                 var p = h.p, chg = p.status === "new" ? '<span class="badge new">NEW</span>' :
                   p.status === "up" ? '<span class="up">\u25B2 ' + spct(p.change_pct) + "</span>" :
                   p.status === "down" ? '<span class="down">\u25BC ' + spct(p.change_pct) + "</span>" : '<span class="muted">\u2014</span>';
-                return "<tr><td>" + esc(filerLabel(h.f)) + '</td><td class="r">' + p.pct_portfolio.toFixed(1) + '%</td><td class="r">' + money(p.value) + '</td><td class="r">' + chg + "</td></tr>";
+                return "<tr><td>" + esc(filerLabel(h.f)) + '</td><td class="r">' + pctTxt(p, 1) + '</td><td class="r">' + money(p.value) + '</td><td class="r">' + chg + "</td></tr>";
               }).join("") + "</tbody></table></div></div>";
           }
           return it + "</div>";
@@ -391,7 +408,7 @@
       root.innerHTML = '<div class="hfw">' +
         (META.sample ? '<div class="hfw-sample"><b>SAMPLE DATA.</b> The holdings and numbers below are illustrative and are not real filings. Fund names, 2026 returns and strategies come from your screenshot.</div>' : "") +
         '<div class="hfw-head"><div><h2>Hedge Fund Watchlist</h2><p class="hfw-sub">SEC 13F holdings' + (last ? " \u00B7 latest period ending " + date(last) : "") +
-        '</p></div><div class="hfw-note">13F filings show long US-listed positions and options as of quarter-end, published up to 45 days later. They omit short stock and non-US holdings, and funds may have changed positions since.</div></div>' +
+        '</p></div><div class="hfw-note">13F filings show long US-listed positions and options as of quarter-end, published up to 45 days later. They omit short stock and non-US holdings, and funds may have changed positions since. Options are hidden by default.</div></div>' +
         warnings() + cards() + nav() + '<div data-ctlbox>' + controls() + '</div><div data-pane>' + viewHtml() + "</div>" +
         '<div class="hfw-foot">Source: SEC EDGAR Form 13F-HR; tickers mapped with OpenFIGI' + (META.generated_at ? " \u00B7 data refreshed " + esc(String(META.generated_at).slice(0, 16).replace("T", " ")) + " UTC" : "") +
         ". Dollar changes on the Moves tab are estimates (change in shares \u00D7 quarter-end price). Option rows show the notional value of the underlying shares.</div></div>";

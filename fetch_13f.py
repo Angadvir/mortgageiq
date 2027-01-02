@@ -250,10 +250,16 @@ def aggregate(rows):
 
 
 def build_positions(cur, prev, top_n):
+    """Top `top_n` share/convertible positions AND top `top_n` option rows, each ranked within its own
+    class, returned together in value order. Weights are a share of the stock book (option rows have
+    none: their value is the underlying's notional, so a % of the book would be misleading)."""
     total = sum(a["value"] for a in cur.values()) or 1.0
-    ranked = sorted(cur.values(), key=lambda a: -a["value"])[:top_n]
+    stock_total = sum(a["value"] for a in cur.values() if not a["put_call"])
+    stocks = sorted((a for a in cur.values() if not a["put_call"]), key=lambda a: -a["value"])[:top_n]
+    opts = sorted((a for a in cur.values() if a["put_call"]), key=lambda a: -a["value"])[:top_n]
+    class_rank = {id(a): i for grp in (stocks, opts) for i, a in enumerate(grp, 1)}
     positions = []
-    for i, a in enumerate(ranked, 1):
+    for a in sorted(stocks + opts, key=lambda a: -a["value"]):
         p = prev.get((a["cusip"], a["put_call"])) if prev is not None else None
         chg = a["shares"] - p["shares"] if p else None
         if prev is None:
@@ -265,18 +271,19 @@ def build_positions(cur, prev, top_n):
             status = "unchanged" if chg == 0 else ("up" if chg > 0 else "down")
             chg_pct = round(100.0 * chg / p["shares"], 2) if p["shares"] else None
         positions.append({
-            "rank": i, "cusip": a["cusip"], "name": a["name"], "put_call": a["put_call"],
+            "rank": class_rank[id(a)], "cusip": a["cusip"], "name": a["name"], "put_call": a["put_call"],
             "unit": a["unit"], "shares": fmt_num(a["shares"]), "value": fmt_num(a["value"]),
-            "pct_portfolio": round(100.0 * a["value"] / total, 2),
+            "pct_portfolio": None if a["put_call"] else round(100.0 * a["value"] / (stock_total or 1.0), 2),
             "change_shares": None if chg is None else fmt_num(chg),
             "change_pct": chg_pct, "status": status})
     exits = []
     if prev is not None:
-        gone = [v for k, v in prev.items() if k not in cur]
-        for a in sorted(gone, key=lambda a: -a["value"])[:10]:
+        gone = sorted((v for k, v in prev.items() if k not in cur), key=lambda a: -a["value"])
+        keep = [a for a in gone if not a["put_call"]][:10] + [a for a in gone if a["put_call"]][:5]
+        for a in sorted(keep, key=lambda a: -a["value"]):
             exits.append({"cusip": a["cusip"], "name": a["name"], "put_call": a["put_call"],
                           "shares": fmt_num(a["shares"]), "value": fmt_num(a["value"])})
-    return total, positions, exits
+    return total, stock_total, positions, exits
 
 
 def process_filer(http, cik, funds, top_n, period):
@@ -292,33 +299,45 @@ def process_filer(http, cik, funds, top_n, period):
     prev_f = filings[1] if len(filings) > 1 else None
     cur = aggregate(load_infotable(http, cik, cur_f["acc"]))
     prev = aggregate(load_infotable(http, cik, prev_f["acc"])) if prev_f else None
-    total, positions, exits = build_positions(cur, prev, top_n)
+    total, stock_total, positions, exits = build_positions(cur, prev, top_n)
     return {
         "filer": sub.get("name", ""), "cik": int(cik),
         "funds": [{"fund": f["fund"], "return_2026": f.get("return_2026"), "strategy": f.get("strategy"),
                    "screenshot_top": f.get("screenshot_top", [])} for f in funds],
         "period": cur_f["report"], "filed": cur_f["filed"], "accession": cur_f["acc"],
         "prior_period": prev_f["report"] if prev_f else None,
-        "total_value": fmt_num(total), "num_positions": len(cur),
+        "total_value": fmt_num(total), "stock_value": fmt_num(stock_total),
+        "num_positions": len(cur),
+        "num_stock_positions": sum(1 for a in cur.values() if not a["put_call"]),
+        "num_option_positions": sum(1 for a in cur.values() if a["put_call"]),
         "positions": positions, "exits": exits}
 
 
 # --------------------------------------------------------------------------- step 3: CUSIP -> ticker (OpenFIGI)
 
-def map_cusips(cusips, cache):
-    todo = sorted(c for c in cusips if c not in cache)
-    if not todo:
-        return
-    key = os.environ.get("OPENFIGI_API_KEY", "").strip()
-    batch, pause = (100, 0.5) if key else (10, 2.6)   # free tier: 25 requests/min, 10 jobs each
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["X-OPENFIGI-APIKEY"] = key
-    print("  mapping %d new CUSIPs to tickers (OpenFIGI%s) ..." % (len(todo), "" if key else ", no key: slower"),
-          flush=True)
-    for i in range(0, len(todo), batch):
-        chunk = todo[i:i + batch]
-        body = [{"idType": "ID_CUSIP", "idValue": c, "exchCode": "US"} for c in chunk]
+US_EXCH = {"US", "UN", "UQ", "UA", "UW", "UR", "UP", "UF", "UB", "UV"}   # US composite + main US venues
+
+
+def _best_listing(data):
+    """Pick the US equity listing from an OpenFIGI result list (None if there isn't one)."""
+    eq = [d for d in data if d.get("ticker") and d.get("marketSector") in (None, "Equity")]
+    for d in eq:
+        if d.get("exchCode") in US_EXCH or d.get("exchCode") is None:
+            return {"ticker": d["ticker"], "name": d.get("name")}
+    return None
+
+
+def _figi_lookup(ids, id_type, exch, headers, batch, pause):
+    """Returns ({id: [data...]}, ok). ok=False if OpenFIGI refused or rate-limited us for good."""
+    out = {}
+    for i in range(0, len(ids), batch):
+        chunk = ids[i:i + batch]
+        body = []
+        for c in chunk:
+            job = {"idType": id_type, "idValue": c}
+            if exch:
+                job["exchCode"] = "US"
+            body.append(job)
         resp = None
         for attempt in range(5):
             resp = requests.post(OPENFIGI_URL, headers=headers, data=json.dumps(body), timeout=60)
@@ -327,14 +346,58 @@ def map_cusips(cusips, cache):
                 continue
             break
         if resp is None or resp.status_code != 200:
-            print("  OpenFIGI returned %s, stopping ticker mapping; re-run later to finish"
-                  % (resp.status_code if resp is not None else "no response"))
-            break
+            print("  OpenFIGI returned %s for %s lookups; re-run later to finish"
+                  % (resp.status_code if resp is not None else "no response", id_type))
+            return out, False
         for c, res in zip(chunk, resp.json()):
-            data = (res or {}).get("data") or []
-            cache[c] = {"ticker": data[0].get("ticker"), "name": data[0].get("name")} if data else None
-        CUSIP_MAP.write_text(json.dumps(cache, indent=0, sort_keys=True), encoding="utf-8")
+            out[c] = (res or {}).get("data") or []
         time.sleep(pause)
+    return out, True
+
+
+def map_cusips(cusips, cache):
+    """CUSIP -> ticker. Tries, in order: ID_CUSIP on US exchanges; ID_CINS for letter-leading
+    codes (foreign issuers such as ASML, Seagate, Nebius); ID_CUSIP without the exchange filter,
+    accepting only a US listing. A confirmed miss is stored as {"ticker": None, "v": 2} so it
+    isn't retried forever; old-style None entries are retried once."""
+    todo = sorted(c for c in cusips if c not in cache or cache[c] is None)
+    if not todo:
+        return
+    key = os.environ.get("OPENFIGI_API_KEY", "").strip()
+    batch, pause = (100, 0.5) if key else (10, 2.6)   # free tier: 25 requests/min, 10 jobs each
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["X-OPENFIGI-APIKEY"] = key
+    print("  mapping %d CUSIPs to tickers (OpenFIGI%s) ..." % (len(todo), "" if key else ", no key: slower"),
+          flush=True)
+
+    def save():
+        CUSIP_MAP.write_text(json.dumps(cache, indent=0, sort_keys=True), encoding="utf-8")
+
+    passes = [("ID_CUSIP", True, lambda c: True),
+              ("ID_CINS", False, lambda c: c[:1].isalpha()),
+              ("ID_CUSIP", False, lambda c: True)]
+    pending, all_ok = todo, True
+    for id_type, exch, applies in passes:
+        ids = [c for c in pending if applies(c)]
+        if not ids:
+            continue
+        found, ok = _figi_lookup(ids, id_type, exch, headers, batch, pause)
+        all_ok = all_ok and ok
+        for c, data in found.items():
+            hit = _best_listing(data)
+            if hit:
+                cache[c] = hit
+        pending = [c for c in pending if not cache.get(c)]
+        save()
+        if not ok:
+            break
+    if all_ok:                      # every pass completed: what is left really has no US ticker
+        for c in pending:
+            cache[c] = {"ticker": None, "name": None, "v": 2}
+        save()
+    if pending and all_ok:
+        print("  %d CUSIPs have no US ticker in OpenFIGI (shown by issuer name)" % len(pending))
 
 
 # --------------------------------------------------------------------------- run
@@ -372,6 +435,8 @@ def run(http, cfg, only=None, period=None, top_n=None):
     for r in records:
         for p in r["positions"]:
             t = p["ticker"]
+            if p["put_call"]:            # option rows show the underlying's notional value: not a holding to track
+                continue
             if t and t not in tracked:
                 h = held[t]
                 h["filers"].add(r["filer"])
@@ -396,7 +461,8 @@ def build_output(cfg, records, untracked, errors, top_n):
 def report(records, untracked, errors, n_tracked):
     print("\n=== Summary ===")
     for r in records:
-        top3 = [p["symbol"] for p in r["positions"][:3]]
+        top3 = [p["symbol"] for p in r["positions"][:3]]                       # overall by value, like the screenshot
+        top_stocks = [p["symbol"] for p in r["positions"] if not p["put_call"]][:3]
         # screenshot entries look like "SPY puts" / "NVDA"; compare as "SPY PUT" / "NVDA"
         shot = set()
         for f in r["funds"]:
@@ -405,9 +471,9 @@ def report(records, untracked, errors, n_tracked):
                 if w:
                     shot.add(" ".join([w[0]] + [x.rstrip("S") for x in w[1:]]))
         note = ("top 3 matches screenshot: %d of %d" % (len(set(top3) & shot), len(shot))) if shot else ""
-        print("%-30s %s %4d pos $%6.1fB  top: %-28s %s" % (
-            r["filer"][:30], r["period"], r["num_positions"], r["total_value"] / 1e9,
-            ", ".join(top3), note))
+        print("%-30s %s %5d stocks $%6.1fB (+%d options)  top stocks: %-22s %s" % (
+            r["filer"][:30], r["period"], r["num_stock_positions"], r["stock_value"] / 1e9,
+            r["num_option_positions"], ", ".join(top_stocks), note))
     if errors:
         print("\nFailed (%d):" % len(errors))
         for e in errors:
