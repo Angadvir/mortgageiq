@@ -1,0 +1,450 @@
+{
+  "_note": "search = words that must all appear in the SEC filer name (run --resolve). cik is filled in by --resolve or by hand. Several funds can share one filer, e.g. both D.E. Shaw rows.",
+  "top_n": 25,
+  "funds": [
+    {
+      "fund": "TAL China Focus",
+      "return_2026": 95.1,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "MU",
+        "LRCX",
+        "LITE"
+      ],
+      "search": "TRIVEST",
+      "cik": 1555623
+    },
+    {
+      "fund": "Whale Rock",
+      "return_2026": 72.5,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "GOOGL",
+        "SNDK",
+        "CLS"
+      ],
+      "search": "WHALE ROCK",
+      "cik": 1387322
+    },
+    {
+      "fund": "Keystone Investors",
+      "return_2026": 62.7,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "GOOGL",
+        "NVDA",
+        "SE"
+      ],
+      "search": "KEYSTONE INVESTORS",
+      "cik": 1926253
+    },
+    {
+      "fund": "Analong Century Long/Short",
+      "return_2026": 61.2,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "NVDA",
+        "LITE",
+        "AVGO"
+      ],
+      "search": "ANALOG CENTURY",
+      "cik": 1753384
+    },
+    {
+      "fund": "Lone Pine",
+      "return_2026": 43.0,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "VST",
+        "ASML",
+        "CRS"
+      ],
+      "search": "LONE PINE",
+      "cik": 1061165
+    },
+    {
+      "fund": "CastleKnight Master Fund",
+      "return_2026": 42.3,
+      "strategy": "Event-Driven",
+      "screenshot_top": [
+        "SPY puts",
+        "SPY calls",
+        "QQQ calls"
+      ],
+      "search": "CASTLEKNIGHT",
+      "cik": 1835751
+    },
+    {
+      "fund": "Light Street Long/Short",
+      "return_2026": 37.0,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "TSM",
+        "NVDA",
+        "AVGO"
+      ],
+      "search": "LIGHT STREET",
+      "cik": 1569049
+    },
+    {
+      "fund": "FengHe Asia",
+      "return_2026": 29.2,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "MKSI",
+        "BWXT",
+        "TER"
+      ],
+      "search": "FENGHE",
+      "cik": 1660531
+    },
+    {
+      "fund": "Melqart Opportunities",
+      "return_2026": 29.1,
+      "strategy": "Event-Driven",
+      "screenshot_top": [
+        "EA",
+        "TXNM",
+        "WBD"
+      ],
+      "search": "MELQART",
+      "cik": 1712901
+    },
+    {
+      "fund": "Discovery",
+      "return_2026": 27.5,
+      "strategy": "Macro",
+      "screenshot_top": [
+        "SNDK",
+        "AMX",
+        "MU"
+      ],
+      "search": "DISCOVERY CAPITAL",
+      "cik": 1389507
+    },
+    {
+      "fund": "D.E. Shaw Oculus",
+      "return_2026": 27.4,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "NVDA",
+        "MSFT",
+        "AVGO"
+      ],
+      "search": "D E SHAW",
+      "cik": 1009207
+    },
+    {
+      "fund": "Quantedge",
+      "return_2026": 24.7,
+      "strategy": "Quant",
+      "screenshot_top": [
+        "PVH",
+        "HLF",
+        "BWA"
+      ],
+      "search": "QUANTEDGE",
+      "cik": 1561418
+    },
+    {
+      "fund": "D1 Capital Stock Book",
+      "return_2026": 25.7,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "CART",
+        "MELI",
+        "JHX"
+      ],
+      "search": "D1 CAPITAL",
+      "cik": 1747057
+    },
+    {
+      "fund": "Coatue",
+      "return_2026": 24.5,
+      "strategy": "Equity",
+      "screenshot_top": [
+        "TSM",
+        "GEV",
+        "LRCX"
+      ],
+      "search": "COATUE",
+      "cik": 1135730
+    },
+    {
+      "fund": "Tiger Global Crossover",
+      "return_2026": 22.4,
+      "strategy": "Equities/Venture",
+      "screenshot_top": [
+        "GOOGL",
+        "NVDA",
+        "AMZN"
+      ],
+      "search": "TIGER GLOBAL",
+      "cik": 1167483
+    },
+    {
+      "fund": "Two Seas Global Fund",
+      "return_2026": 21.7,
+      "strategy": "Event-Driven",
+      "screenshot_top": [
+        "SPY puts",
+        "ROIV",
+        "XBI puts"
+      ],
+      "search": "TWO SEAS",
+      "cik": 1823138
+    },
+    {
+      "fund": "Marshall Wace Eureka",
+      "return_2026": 19.9,
+      "strategy": "Equity",
+      "screenshot_top": [
+        "IVV",
+        "SPYM",
+        "NVDA"
+      ],
+      "search": "MARSHALL WACE",
+      "cik": 1318757
+    },
+    {
+      "fund": "Polymer Asia",
+      "return_2026": 19.8,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "OXY calls",
+        "NVDA",
+        "LITE"
+      ],
+      "search": "POLYMER",
+      "cik": 1970465
+    },
+    {
+      "fund": "ARP Public Opportunities",
+      "return_2026": 19.4,
+      "strategy": "Macro",
+      "screenshot_top": [
+        "TSM",
+        "EWZ",
+        "TSLA"
+      ],
+      "search": "ARP",
+      "cik": 2074760
+    },
+    {
+      "fund": "QRT Torus",
+      "return_2026": 18.6,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "AAPL",
+        "MSFT",
+        "MU"
+      ],
+      "search": "QUBE RESEARCH",
+      "cik": 1729829
+    },
+    {
+      "fund": "CFM Discus",
+      "return_2026": 15.5,
+      "strategy": "Quant",
+      "screenshot_top": [
+        "AAPL",
+        "MSFT",
+        "TSLA"
+      ],
+      "search": "CAPITAL FUND MANAGEMENT",
+      "cik": 1323645
+    },
+    {
+      "fund": "Tiger Global Flagship",
+      "return_2026": 15.1,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "GOOGL",
+        "NVDA",
+        "AMZN"
+      ],
+      "search": "TIGER GLOBAL",
+      "cik": 1167483
+    },
+    {
+      "fund": "Dymon",
+      "return_2026": 15.0,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "SPY puts",
+        "MBB",
+        "SPY calls"
+      ],
+      "search": "DYMON",
+      "cik": 1672142
+    },
+    {
+      "fund": "Point72",
+      "return_2026": 14.5,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "NVDA",
+        "AMZN",
+        "ANET"
+      ],
+      "search": "POINT72",
+      "cik": 1603466
+    },
+    {
+      "fund": "Citadel Tactical Trading",
+      "return_2026": 14.3,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "SPY puts",
+        "QQQ puts",
+        "SPY calls"
+      ],
+      "search": "CITADEL ADVISORS",
+      "cik": 1423053
+    },
+    {
+      "fund": "D.E. Shaw Composite",
+      "return_2026": 13.9,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "NVDA",
+        "MSFT",
+        "AVGO"
+      ],
+      "search": "D E SHAW",
+      "cik": 1009207
+    },
+    {
+      "fund": "Maverick Capital",
+      "return_2026": 13.7,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "NVDA",
+        "AMZN",
+        "TSM"
+      ],
+      "search": "MAVERICK CAPITAL",
+      "cik": 934639
+    },
+    {
+      "fund": "Graham Quant Macro",
+      "return_2026": 12.6,
+      "strategy": "Macro-Quant",
+      "screenshot_top": [
+        "IWM puts",
+        "GDX calls",
+        "HYG puts"
+      ],
+      "search": "GRAHAM CAPITAL",
+      "cik": 1315421
+    },
+    {
+      "fund": "Schonfeld Equities",
+      "return_2026": 12.3,
+      "strategy": "Equity",
+      "screenshot_top": [
+        "IVV",
+        "QQQ calls",
+        "TLT calls"
+      ],
+      "search": "SCHONFELD",
+      "cik": 1665241
+    },
+    {
+      "fund": "Analong Century Market Neutral",
+      "return_2026": 11.7,
+      "strategy": "Equity Market Neutral",
+      "screenshot_top": [
+        "NVDA",
+        "LITE",
+        "AVGO"
+      ],
+      "search": "ANALOG CENTURY",
+      "cik": 1753384
+    },
+    {
+      "fund": "Citadel Equities",
+      "return_2026": 11.2,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "SPY puts",
+        "QQQ puts",
+        "SPY calls"
+      ],
+      "search": "CITADEL ADVISORS",
+      "cik": 1423053
+    },
+    {
+      "fund": "Brummer Multi-Strategy",
+      "return_2026": 10.9,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "CBRE",
+        "ADC",
+        "ARVN"
+      ],
+      "search": "BRUMMER",
+      "cik": 2003159
+    },
+    {
+      "fund": "Millennium",
+      "return_2026": 10.5,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "IWM puts",
+        "IVV",
+        "NVDA puts"
+      ],
+      "search": "MILLENNIUM MANAGEMENT",
+      "cik": 1273087
+    },
+    {
+      "fund": "Electron Capital",
+      "return_2026": 10.4,
+      "strategy": "Long/Short",
+      "screenshot_top": [
+        "SPY put",
+        "MTZ",
+        "NEE"
+      ],
+      "search": "ELECTRON CAPITAL",
+      "cik": 1586986
+    },
+    {
+      "fund": "Schonfeld Partners",
+      "return_2026": 8.4,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "IVV",
+        "QQQ calls",
+        "TLT calls"
+      ],
+      "search": "SCHONFELD",
+      "cik": 1665241
+    },
+    {
+      "fund": "Man Strategies 1783",
+      "return_2026": 7.8,
+      "strategy": "Multistrategy",
+      "screenshot_top": [
+        "NVDA",
+        "AAPL",
+        "MSFT"
+      ],
+      "search": "MAN GROUP",
+      "cik": 1637460
+    },
+    {
+      "fund": "Bridgewater AIA Macro",
+      "return_2026": 8.1,
+      "strategy": "Macro",
+      "screenshot_top": [
+        "SPY",
+        "IVV",
+        "AMZN"
+      ],
+      "search": "BRIDGEWATER",
+      "cik": 1350694
+    }
+  ]
+}

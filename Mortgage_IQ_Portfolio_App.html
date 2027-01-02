@@ -932,6 +932,10 @@ body::before {
       <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="4" cy="12" r="1.5" fill="currentColor"/><path d="M2 8.5A5.5 5.5 0 0 1 13.5 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M2 4A9 9 0 0 1 14 16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
       RSS Feeds
     </div>
+    <div class="nav-item" onclick="navTo('hedgefunds')">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 13V9M6 13V5M10 13V7M14 13V2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Hedge Fund Watchlist
+    </div>
 
     <div class="nav-section">Portfolio</div>
     <div class="nav-item" onclick="navTo('positions')">
@@ -2039,7 +2043,7 @@ let state = {
 
 // ── SEED DATA ──────────────────────────────────────────────────────
 // @@SIGNALS_START@@
-// Live data — 2027-01-02T08:13:27.987045Z
+// Live data — 2027-01-02T09:01:15.105755Z
 const SIGNALS_AS_OF = "2026-12-31"; // last observation date backing hist[] trailing windows
 const SEED_SIGNALS = {
   fedFunds: { label:"Fed Funds Rate", value:3.88, prev:3.88, unit:"%", zscore:-0.67, hist:[3.72, 3.64, 3.64, 3.64, 3.64, 3.63, 3.63, 3.63, 3.63, 3.75, 3.88, 3.88] },
@@ -2141,7 +2145,7 @@ const presets = [
 // NAVIGATION
 // ═══════════════════════════════════════════════════════════════════
 const PAGE_TITLES = {
-  dashboard:'Dashboard', signals:'Market Signals', hpi:'HPI by State', news:'Latest News', rss:'RSS Feeds', docs:'Document Intelligence',
+  dashboard:'Dashboard', signals:'Market Signals', hpi:'HPI by State', news:'Latest News', rss:'RSS Feeds', hedgefunds:'Hedge Fund Watchlist', docs:'Document Intelligence',
   positions:'Positions', blotter:'Trade Blotter', hedges:'Hedge Book',
   scenario:'Scenario Analysis', alerts:'Alerts', aibrief:'AI Brief'
 };
@@ -2162,6 +2166,7 @@ function navTo(page) {
   if(page==='hpi') renderHpiGrid();
   if(page==='news') initNewsPage();
   if(page==='rss')  initRssPage();
+  if(page==='hedgefunds') initHedgeFundsPage();
   if(page==='docs') initDocsPage();
   if(page==='positions') renderFullPositions();
   if(page==='blotter') renderBlotter();
@@ -5760,6 +5765,34 @@ window.addEventListener('load', init);
 
   syncTabs((typeof state !== 'undefined' && state.currentPage) || 'dashboard');
 })();
+</script>
+
+<script>
+/* ===== Hedge Fund Watchlist (13F) ===== */
+(function(){
+  var rss = document.getElementById('page-rss');
+  if (!rss) return;
+  var pg = document.createElement('div');
+  pg.className = 'page';
+  pg.id = 'page-hedgefunds';
+  pg.innerHTML = '<div id="hfwRoot" style="padding:4px 0 24px"></div>';
+  rss.parentNode.insertBefore(pg, rss.nextSibling);
+})();
+
+function initHedgeFundsPage() {
+  var root = document.getElementById('hfwRoot');
+  if (!root || root.getAttribute('data-loaded') === '1') return;
+  function go() { root.setAttribute('data-loaded', '1'); HFWatchlist.load(root, 'funds_13f.json'); }
+  if (window.HFWatchlist) { go(); return; }
+  root.innerHTML = '<div style="padding:24px;color:#8b93a1">Loading…</div>';
+  var sc = document.createElement('script');
+  sc.src = 'hf_watchlist.js?v=' + Date.now();
+  sc.onload = go;
+  sc.onerror = function () {
+    root.innerHTML = '<div style="padding:24px;color:#f87171">Could not load hf_watchlist.js. Make sure it sits in the same folder as this HTML file, and that the app is opened through a web server (python3 -m http.server 8000) or GitHub Pages, not file://.</div>';
+  };
+  document.head.appendChild(sc);
+}
 </script>
 </body>
 </html>
